@@ -9,7 +9,18 @@ class Homepage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Randomuserprovider randomuserprovider = Provider.of<Randomuserprovider>(
+      context,
+    );
     return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: Colors.purple,
+        onPressed: () {
+          randomuserprovider.getUsersProvider();
+        },
+        label: Icon(Icons.replay_outlined, color: Colors.white),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       body: Container(
         color: Colors.purple,
         child: Column(
